@@ -1,12 +1,6 @@
 name: Test
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-  workflow_dispatch:
-  merge_group:
+on: push
 
 permissions:
   contents: read
@@ -20,7 +14,7 @@ jobs:
           - collections
           - topics
           - all
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4.2.2
         with:
@@ -29,20 +23,27 @@ jobs:
       - name: Get non-topic and non-collection changed files
         id: all
         if: matrix.test_type == 'all'
-        run: echo "changed=$(git diff --name-only --diff-filter=ACMRT ${{ github.event.pull_request.base.sha }} ${{ github.sha }} | grep -ve '^topics\/' -ve '^collections\/' | xargs)" >> $GITHUB_OUTPUT
+        run: echo "changed=$(git diff --name-only --diff-filter=ACMRT ${{ 
+          github.event.pull_request.base.sha }} ${{ github.sha }} | grep -ve 
+          '^topics\/' -ve '^collections\/' | xargs)" >> $GITHUB_OUTPUT
 
       - name: Get changed topic files
         id: topics
         if: matrix.test_type == 'topics'
-        run: echo "changed=$(git diff --name-only --diff-filter=ACMRT ${{ github.event.pull_request.base.sha }} ${{ github.sha }} | grep ^topics\/ | xargs)" >> $GITHUB_OUTPUT
+        run: echo "changed=$(git diff --name-only --diff-filter=ACMRT ${{ 
+          github.event.pull_request.base.sha }} ${{ github.sha }} | grep 
+          ^topics\/ | xargs)" >> $GITHUB_OUTPUT
 
       - name: Get changed collection files
         id: collections
         if: matrix.test_type == 'collections'
-        run: echo "changed=$(git diff --name-only --diff-filter=ACMRT ${{ github.event.pull_request.base.sha }} ${{ github.sha }} | grep ^collections\/ | xargs)" >> $GITHUB_OUTPUT
+        run: echo "changed=$(git diff --name-only --diff-filter=ACMRT ${{ 
+          github.event.pull_request.base.sha }} ${{ github.sha }} | grep 
+          ^collections\/ | xargs)" >> $GITHUB_OUTPUT
 
       - name: Setup Ruby
-        if: ${{ steps.topics.outputs.changed || steps.collections.outputs.changed || steps.all.outputs.changed }}
+        if: ${{ steps.topics.outputs.changed || 
+          steps.collections.outputs.changed || steps.all.outputs.changed }}
         uses: ruby/setup-ruby@a4effe49ee8ee5b8b5091268c473a4628afb5651 # v1.245.0
         with:
           bundler-cache: true

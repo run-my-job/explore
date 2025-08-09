@@ -1,16 +1,16 @@
 name: Lint
 
 on:
-  pull_request:
-  workflow_dispatch:
-  merge_group:
+  pull_request: null
+  workflow_dispatch: null
+  merge_group: null
 
 permissions:
   contents: write
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4.2.2
 

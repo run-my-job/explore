@@ -1,7 +1,7 @@
 name: Check and update renamed/removed collection items
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   schedule:
     - cron: "0 * * * *" # every hour
 
@@ -13,7 +13,7 @@ jobs:
     permissions:
       pull-requests: write
       contents: write
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: github.repository_owner == 'github'
     steps:
       - uses: actions/checkout@v4.2.2

@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   comment:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Comment on PR with topic info
@@ -25,14 +25,14 @@ jobs:
           script: |
             // Get the PR number from the event payload
             const prNumber = context.payload.pull_request.number;
-            
+
             // List the files changed in the PR
             const { data: files } = await github.rest.pulls.listFiles({
               owner: context.repo.owner,
               repo: context.repo.repo,
               pull_number: prNumber,
             });
-            
+
             // Extract topics from any file changed in the "topics/" folder.
             // Assumes the file name (e.g. "python.md") indicates the topic "python"
             const topics = [];
@@ -43,18 +43,18 @@ jobs:
                 topics.push(topicName);
               }
             }
-            
+
             if (topics.length === 0) {
               console.log('No topics found in changed files.');
               return;
             }
-            
+
             // Remove duplicate topic names (in case multiple files reference the same topic)
             const uniqueTopics = [...new Set(topics)];
-            
+
             // Prepare the body of the comment
             let commentBody = '## Topic Information\n\n';
-            
+
             for (const topic of uniqueTopics) {
               // Query the GitHub Search API for repositories with the topic.
               // Note: The Search API endpoint returns a JSON with a total_count field.
@@ -68,7 +68,7 @@ jobs:
               commentBody += `- [Topic Page](https://github.com/topics/${topic})\n`;
               commentBody += `- Repositories: ${repoCount}\n\n`;
             }
-            
+
             // Post the comment on the PR
             await github.rest.issues.createComment({
               owner: context.repo.owner,

@@ -1,11 +1,6 @@
 name: Build and Publish Jekyll for GitHub Pages
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
+on: push
 permissions:
   contents: read
 
@@ -18,7 +13,7 @@ jobs:
     permissions:
       pages: write
       id-token: write
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: 📂 checkout
         uses: actions/checkout@v4.2.2
@@ -34,7 +29,8 @@ jobs:
         uses: actions/configure-pages@v5.0.0
 
       - name: 🔨 install dependencies & build site
-        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        uses: 
+          actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697     # v1.0.13
 
       - name: ⚡️ upload artifact
         uses: actions/upload-pages-artifact@v3.0.1
@@ -49,7 +45,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: 🚀 deploy
         id: deployment
